@@ -1,0 +1,49 @@
+# What this folder adds to insthub (insthub's docs/design.md#the-manifest).  insthub reads it as
+# data and never runs it.  `insthub check . --import` says what is wrong with it; `insthub ext add .`
+# adds it, and the window's New server then offers these devices.  No UI yet: every device gets
+# the window's ready-made device page, made from what it says about itself.
+
+[extension]
+id = "signalgens"                 # = signalgens.bus.SignalGenerator.extension
+title = "Signal generators (Siglent SDG, Keysight 33500, Rigol DG, Tektronix AFG)"
+version = "0.1"                   # = SignalGenerator.extension_version
+api = 1
+
+[devices.sdg]
+driver = "signalgens.bus:SignalGenerator"
+doc = "a Siglent SDG (any series) over LAN, raw socket 5025: put its address in resource"
+model = "siglent_sdg"
+resource = "TCPIP0::192.0.2.1::5025::SOCKET"
+lazy = true
+
+[devices.keysight]
+driver = "signalgens.bus:SignalGenerator"
+doc = "a Keysight / Agilent 33500B or 33600A over LAN (socket 5025); not yet run on one"
+model = "keysight_33500"
+resource = "TCPIP0::192.0.2.2::5025::SOCKET"
+lazy = true
+
+[devices.rigol-dg]
+driver = "signalgens.bus:SignalGenerator"
+doc = "a Rigol DG800 / DG900 / DG1000Z / DG2000 / DG4000 (socket 5555); not yet run on one"
+model = "rigol_dg"
+resource = "TCPIP0::192.0.2.3::5555::SOCKET"
+lazy = true
+
+[devices.tek-afg]
+driver = "signalgens.bus:SignalGenerator"
+doc = "a Tektronix AFG1000 / AFG3000 / AFG31000 (VXI-11 or USB); not yet run on one"
+model = "tektronix_afg"
+resource = "TCPIP0::192.0.2.4::INSTR"
+lazy = true
+
+[devices.sdg-sim]
+driver = "signalgens.bus:SignalGenerator"
+doc = "a simulated SDG2042X (the real Siglent driver on an emulated SDG), no hardware needed"
+model = "simulated"
+sim_model = "SDG2042X"
+
+[devices.keysight-sim]
+driver = "signalgens.bus:SignalGenerator"
+doc = "a simulated Keysight 33522B, no hardware needed"
+model = "simulated_keysight"

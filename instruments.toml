@@ -1,0 +1,39 @@
+# The signal generators on insthub.   .venv/bin/insthub serve instruments.toml
+# Restart the server after editing.  Use this folder's insthub (.venv/bin/insthub): it has pyvisa.
+
+[server]
+name = "signalgens"
+# tcp = "0.0.0.0:8767"     # also reachable from other computers (no authentication!)
+
+[devices.sdg2042x]
+driver = "signalgens.bus:SignalGenerator"
+model = "siglent_sdg"            # one driver for every SDG series: it reads which from *IDN?
+# Raw socket, port 5025 (checked 2026-11-26: 1-6 ms per query).  Not VXI-11 (::INSTR): pyvisa-py splits
+# a waveform upload over VXI-11 so that the SDG takes the next command for more wave data.
+resource = "TCPIP0::10.108.57.32::5025::SOCKET"
+description = "Siglent SDG2042X, 2 ch, 40 MHz; CH2 cabled to the Rigol scope's CH2"
+lazy = true                      # connect on first use
+# refresh_s = 2.0                # read one channel this often (front-panel changes; 0 = never)
+#
+# Limits: the window a channel's levels must stay in (V as displayed, for the load setting).
+# Changes beyond them are refused before anything is sent, and an output found beyond them is
+# switched off.  Keys: vmax, vmin, max_amplitude (Vpp), max_frequency (Hz); per ch1/ch2 or all.
+# limits = { ch1 = { vmax = 1.0, vmin = 0.0 }, ch2 = { vmax = 3.3, vmin = 0.0 } }
+#
+# What only call_dangerous may do (beyond the raw SCPI commands, which always are), e.g.:
+# dangerous = ["output", "reset"]
+
+# The SDG1022X Plus, once it is on the network:
+# [devices.sdg1022x-plus]
+# driver = "signalgens.bus:SignalGenerator"
+# model = "siglent_sdg"
+# resource = "TCPIP0::10.108.57.xx::5025::SOCKET"
+# description = "Siglent SDG1022X Plus, 2 ch, 25 MHz"
+# lazy = true
+
+# Other makes, with the standard-SCPI drivers (written from their manuals, not yet run on one):
+# [devices.awg]
+# driver = "signalgens.bus:SignalGenerator"
+# model = "keysight_33500"       # or rigol_dg (port 5555), tektronix_afg (VXI-11: ::INSTR)
+# resource = "TCPIP0::10.108.57.xx::5025::SOCKET"
+# lazy = true
