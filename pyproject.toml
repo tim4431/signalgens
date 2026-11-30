@@ -7,8 +7,13 @@ name = "signalgens"
 version = "0.1.0"
 description = "Drivers for the lab's function / arbitrary waveform generators (Siglent SDG, Keysight 33500, Rigol DG, Tektronix AFG), served on insthub"
 requires-python = ">=3.11"
-# insthub comes from the folder next to this one: install with requirements.txt.
-dependencies = ["pyvisa>=1.14", "pyvisa-py>=0.7", "numpy>=1.24"]
+# insthub from its repository, the newest commit of main; ./setup.sh puts the checkout in ../insthub in its place.
+dependencies = [
+    "insthub @ git+https://github.com/tim4431/insthub",
+    "pyvisa>=1.14",
+    "pyvisa-py>=0.7",
+    "numpy>=1.24",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

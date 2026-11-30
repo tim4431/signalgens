@@ -28,10 +28,13 @@ Keysight 33522B or a simulator.
 
 ```bash
 cd ~/Code/signalgens
-./setup.sh             # .venv (Python 3.12) with pyvisa, numpy, insthub from ../insthub, this package
+./setup.sh             # .venv (Python 3.12) with pyvisa, numpy, insthub, this package
 ```
 
-or by hand: `uv venv .venv && uv pip install -p .venv/bin/python -r requirements.txt`.
+`setup.sh` takes insthub from `../insthub`, editable, when that checkout is
+there, else the newest commit of its repository's `main` (run it again to
+update). By hand, `uv venv .venv && uv pip install -p .venv/bin/python -r requirements.txt`
+always takes the repository's `main`.
 
 ## Run it
 
